@@ -1,7 +1,7 @@
 const requestedSlug=new URLSearchParams(location.search).get('game');
 const $=s=>document.querySelector(s), root=new URL('.',location.href);
 function fail(m){$('#error').hidden=false;$('#error').textContent=m;$('#status').textContent='FAYL TAPILMADI'}
-fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tapılmadı');return r.json()}).then(games=>{
+fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tapılmadı');return r.json()}).then(async games=>{
  const slug=requestedSlug||Object.keys(games)[0];
  const g=games[slug];if(!g)throw Error(`Oyun açarı tapılmadı: ${slug}. Linki parametrsiz aç və ya ?game=Insector%20X%20(U) yaz.`);
  $('#game-title').textContent=g.title;$('#game-description').textContent=g.description||'Sega Mega Drive / Genesis oyunu';document.title=g.title+' — SEGA Browser Arcade';

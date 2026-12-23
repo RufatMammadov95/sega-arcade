@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <title>SEGA — Browser Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Ana səhifə"><span class="brand-mark">S</span><span>SEGA<span class="brand-sub">BROWSER ARCADE</span></span></a>
+      <div class="system-tag"><span class="live-dot"></span> MEGA DRIVE · GENESIS</div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">CLASSIC MODE · 16-BIT</div>
+      <h1 id="game-title">Oyun yüklənir…</h1>
+      <p id="game-description">Brauzerdə oynamaq üçün hazırlanır.</p>
+    </section>
+
+    <section class="cabinet" aria-label="Oyun pəncərəsi">
+      <div class="cabinet-top"><span class="cabinet-label">PLAYER 01</span><span class="cabinet-label" id="status">HAZIRLANIR</span></div>
+      <div id="game" class="game-screen"></div>
+      <div class="cabinet-bottom"><span>◉ <span id="game-code">GENESIS</span></span><span>USE YOUR DEVICE CONTROLS</span></div>
+    </section>
+
+    <footer class="footer"><span>PC: klaviatura · Telefon: şəffaf ekran düymələri</span><span class="footer-right">POWERED BY EMULATORJS</span></footer>
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

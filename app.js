@@ -25,7 +25,8 @@ fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tapÄ
  gameRoot.append(stickZone);
  let activePointer=null, origin=null, pressed=new Set();
  const keyMap={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'};
- function setKeys(next){for(const name of pressed)if(!next.has(name))window.dispatchEvent(new KeyboardEvent('keyup',{key:keyMap[name],bubbles:true}));for(const name of next)if(!pressed.has(name))window.dispatchEvent(new KeyboardEvent('keydown',{key:keyMap[name],bubbles:true}));pressed=next;}
+ function sendKey(type,name){const key=keyMap[name];document.dispatchEvent(new KeyboardEvent(type,{key,code:key,bubbles:true,cancelable:true}));}
+ function setKeys(next){for(const name of pressed)if(!next.has(name))sendKey('keyup',name);for(const name of next)if(!pressed.has(name))sendKey('keydown',name);pressed=next;}
  function stopStick(){if(activePointer===null)return;setKeys(new Set());activePointer=null;origin=null;stickBase.classList.remove('visible');}
  stickZone.addEventListener('pointerdown',e=>{if(activePointer!==null)return;activePointer=e.pointerId;const r=stickZone.getBoundingClientRect();origin={x:e.clientX-r.left,y:e.clientY-r.top};stickBase.style.left=`${origin.x}px`;stickBase.style.top=`${origin.y}px`;stickBase.classList.add('visible');stickKnob.style.transform='translate(0,0)';stickZone.setPointerCapture(e.pointerId);e.preventDefault();});
  stickZone.addEventListener('pointermove',e=>{if(e.pointerId!==activePointer||!origin)return;const r=stickZone.getBoundingClientRect(),dx=e.clientX-r.left-origin.x,dy=e.clientY-r.top-origin.y,limit=55,len=Math.hypot(dx,dy),scale=len>limit?limit/len:1;stickKnob.style.transform=`translate(${dx*scale}px,${dy*scale}px)`;const next=new Set(),dead=15;if(dx>dead)next.add('right');if(dx< -dead)next.add('left');if(dy>dead)next.add('down');if(dy< -dead)next.add('up');setKeys(next);e.preventDefault();});

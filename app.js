@@ -9,6 +9,12 @@ fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tap�
  const romCheck=await fetch(romUrl,{method:'HEAD'});
  if(!romCheck.ok)throw Error(`ROM faylı tapılmadı (${romCheck.status}): ${romUrl.pathname}`);
  window.EJS_player='#game';window.EJS_core='segaMD';window.EJS_gameUrl=romUrl.href;window.EJS_gameName=g.title;window.EJS_gameID=g.id;window.EJS_language='en-US';window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';window.EJS_color='#ff334f';window.EJS_backgroundColor='#03050a';window.EJS_startOnLoaded=true;
- window.EJS_VirtualGamepadSettings=[{type:'zone',location:'left',left:'18%',top:'50%',joystickInput:true,inputValues:[19,18,17,16],color:'white'},{type:'button',text:'A',id:'genesis-a',location:'right',left:8,top:66,bold:true,input_value:0},{type:'button',text:'B',id:'genesis-b',location:'right',left:64,top:38,bold:true,input_value:8},{type:'button',text:'C',id:'genesis-c',location:'right',left:120,top:66,bold:true,input_value:9},{type:'button',text:'START',id:'genesis-start',location:'center',left:0,top:0,fontSize:12,block:true,input_value:3}];
+ window.EJS_VirtualGamepadSettings=[
+  {type:'zone',location:'left',left:'50%',right:'50%',top:'50%',joystickInput:true,inputValues:[19,18,17,16],color:'white'},
+  {type:'button',text:'A',id:'genesis-a',location:'right',right:4,top:56,bold:true,input_value:0},
+  {type:'button',text:'B',id:'genesis-b',location:'right',right:54,top:30,bold:true,input_value:8},
+  {type:'button',text:'C',id:'genesis-c',location:'right',right:104,top:56,bold:true,input_value:9},
+  {type:'button',text:'START',id:'genesis-start',location:'center',left:-24,top:0,fontSize:12,block:true,input_value:3}
+ ];
  $('#status').textContent='EMULATOR YÜKLƏNİR';const s=document.createElement('script');s.src='https://cdn.emulatorjs.org/stable/data/loader.js';s.onerror=()=>fail('EmulatorJS CDN-ə qoşulmadı. İnterneti yoxla və səhifəni yenilə.');document.body.appendChild(s);
 }).catch(e=>fail(e.message+' ROM yolunu və oyun adını yoxla.'));

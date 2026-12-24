@@ -18,7 +18,11 @@ fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tap�
  window.EJS_defaultControls={0:{4:{value:'up arrow'},5:{value:'down arrow'},6:{value:'left arrow'},7:{value:'right arrow'}},1:{},2:{},3:{}};
  const stickZone=document.createElement('div');stickZone.className='dynamic-stick-zone';stickZone.setAttribute('aria-label','İstiqamət joystick-i');
  const stickBase=document.createElement('div');stickBase.className='dynamic-stick-base';
- const stickKnob=document.createElement('div');stickKnob.className='dynamic-stick-knob';stickBase.append(stickKnob);stickZone.append(stickBase);$('#game').append(stickZone);
+ const stickKnob=document.createElement('div');stickKnob.className='dynamic-stick-knob';stickBase.append(stickKnob);stickZone.append(stickBase);
+ const gameRoot=$('#game');
+ const keepStickMounted=new MutationObserver(()=>{if(!stickZone.isConnected)gameRoot.append(stickZone);});
+ keepStickMounted.observe(gameRoot,{childList:true});
+ gameRoot.append(stickZone);
  let activePointer=null, origin=null, pressed=new Set();
  const keyMap={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'};
  function setKeys(next){for(const name of pressed)if(!next.has(name))window.dispatchEvent(new KeyboardEvent('keyup',{key:keyMap[name],bubbles:true}));for(const name of next)if(!pressed.has(name))window.dispatchEvent(new KeyboardEvent('keydown',{key:keyMap[name],bubbles:true}));pressed=next;}

@@ -15,7 +15,6 @@ fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tapÄ
   {type:'button',text:'C',id:'genesis-c',location:'right',right:6,top:58,bold:true,fontSize:38,input_value:9},
   {type:'button',text:'START',id:'genesis-start',location:'center',left:-24,top:0,fontSize:12,block:true,input_value:3}
  ];
- window.EJS_defaultControls={0:{4:{value:'up arrow'},5:{value:'down arrow'},6:{value:'left arrow'},7:{value:'right arrow'}},1:{},2:{},3:{}};
  const stickZone=document.createElement('div');stickZone.className='dynamic-stick-zone';stickZone.setAttribute('aria-label','Ä°stiqamÉ™t joystick-i');
  const stickBase=document.createElement('div');stickBase.className='dynamic-stick-base';
  const stickKnob=document.createElement('div');stickKnob.className='dynamic-stick-knob';stickBase.append(stickKnob);stickZone.append(stickBase);
@@ -24,9 +23,9 @@ fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tapÄ
  keepStickMounted.observe(gameRoot,{childList:true});
  gameRoot.append(stickZone);
  let activePointer=null, origin=null, pressed=new Set();
- const keyMap={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'};
- function sendKey(type,name){const key=keyMap[name];document.dispatchEvent(new KeyboardEvent(type,{key,code:key,bubbles:true,cancelable:true}));}
- function setKeys(next){for(const name of pressed)if(!next.has(name))sendKey('keyup',name);for(const name of next)if(!pressed.has(name))sendKey('keydown',name);pressed=next;}
+ const inputMap={up:4,down:5,left:6,right:7};
+ function sendInput(name,down){const manager=window.EJS_emulator?.gameManager;if(manager)manager.simulateInput(0,inputMap[name],down?1:0);}
+ function setKeys(next){for(const name of pressed)if(!next.has(name))sendInput(name,false);for(const name of next)if(!pressed.has(name))sendInput(name,true);pressed=next;}
  function stopStick(){if(activePointer===null)return;setKeys(new Set());activePointer=null;origin=null;stickBase.classList.remove('visible');}
  stickZone.addEventListener('pointerdown',e=>{if(activePointer!==null)return;activePointer=e.pointerId;const r=stickZone.getBoundingClientRect();origin={x:e.clientX-r.left,y:e.clientY-r.top};stickBase.style.left=`${origin.x}px`;stickBase.style.top=`${origin.y}px`;stickBase.classList.add('visible');stickKnob.style.transform='translate(0,0)';stickZone.setPointerCapture(e.pointerId);e.preventDefault();});
  stickZone.addEventListener('pointermove',e=>{if(e.pointerId!==activePointer||!origin)return;const r=stickZone.getBoundingClientRect(),dx=e.clientX-r.left-origin.x,dy=e.clientY-r.top-origin.y,limit=55,len=Math.hypot(dx,dy),scale=len>limit?limit/len:1;stickKnob.style.transform=`translate(${dx*scale}px,${dy*scale}px)`;const next=new Set(),dead=15;if(dx>dead)next.add('right');if(dx< -dead)next.add('left');if(dy>dead)next.add('down');if(dy< -dead)next.add('up');setKeys(next);e.preventDefault();});

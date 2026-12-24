@@ -10,7 +10,7 @@ fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tap�
  if(!romCheck.ok)throw Error(`ROM faylı tapılmadı (${romCheck.status}): ${romUrl.pathname}`);
  window.EJS_player='#game';window.EJS_core='segaMD';window.EJS_gameUrl=romUrl.href;window.EJS_gameName=g.title;window.EJS_gameID=g.id;window.EJS_language='en-US';window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';window.EJS_color='#ff334f';window.EJS_backgroundColor='#03050a';window.EJS_startOnLoaded=true;
  window.EJS_VirtualGamepadSettings=[
-  {type:'zone',location:'left',left:'50%',right:'50%',top:'50%',joystickInput:true,inputValues:[19,18,17,16],color:'white'},
+  {type:'zone',location:'left',left:'50%',right:'50%',top:'50%',joystickInput:false,inputValues:[4,5,6,7],color:'white'},
   {type:'button',text:'A',id:'genesis-a',location:'right',right:4,top:56,bold:true,input_value:0},
   {type:'button',text:'B',id:'genesis-b',location:'right',right:54,top:30,bold:true,input_value:8},
   {type:'button',text:'C',id:'genesis-c',location:'right',right:104,top:56,bold:true,input_value:9},

@@ -10,7 +10,10 @@ fetch(new URL('games.json',root)).then(r=>{if(!r.ok)throw Error('games.json tap�
  if(!romCheck.ok)throw Error(`ROM faylı tapılmadı (${romCheck.status}): ${romUrl.pathname}`);
  window.EJS_player='#game';window.EJS_core='segaMD';window.EJS_gameUrl=romUrl.href;window.EJS_gameName=g.title;window.EJS_gameID=g.id;window.EJS_language='en-US';window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';window.EJS_color='#ff334f';window.EJS_backgroundColor='#03050a';window.EJS_startOnLoaded=true;
  window.EJS_VirtualGamepadSettings=[
-  {type:'zone',location:'left',left:'50%',right:'50%',top:'50%',joystickInput:false,inputValues:[4,5,6,7],color:'white'},
+  {type:'button',text:'↑',id:'genesis-up',location:'left',left:74,top:18,bold:true,fontSize:36,input_value:4},
+  {type:'button',text:'←',id:'genesis-left',location:'left',left:20,top:72,bold:true,fontSize:36,input_value:6},
+  {type:'button',text:'→',id:'genesis-right',location:'left',left:128,top:72,bold:true,fontSize:36,input_value:7},
+  {type:'button',text:'↓',id:'genesis-down',location:'left',left:74,top:126,bold:true,fontSize:36,input_value:5},
   {type:'button',text:'A',id:'genesis-a',location:'right',right:110,top:58,bold:true,fontSize:38,input_value:0},
   {type:'button',text:'B',id:'genesis-b',location:'right',right:58,top:30,bold:true,fontSize:38,input_value:8},
   {type:'button',text:'C',id:'genesis-c',location:'right',right:6,top:58,bold:true,fontSize:38,input_value:9},

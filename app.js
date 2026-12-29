@@ -121,10 +121,10 @@ async function start() {
       video: { format: 'detect', fps: 60, upscale: 1, videoBitrate: 2621440, audioBitrate: 196608 }
     };
     window.EJS_VirtualGamepadSettings = [
-      { type: 'button', text: 'A', id: 'genesis-a', location: 'right', right: 110, top: 58, bold: true, fontSize: 38, input_value: 0 },
-      { type: 'button', text: 'B', id: 'genesis-b', location: 'right', right: 58, top: 30, bold: true, fontSize: 38, input_value: 8 },
-      { type: 'button', text: 'C', id: 'genesis-c', location: 'right', right: 6, top: 58, bold: true, fontSize: 38, input_value: 9 },
-      { type: 'button', text: 'START', id: 'genesis-start', location: 'right', right: 58, top: 112, fontSize: 12, block: true, input_value: 3 }
+      { type: 'button', text: 'A', id: 'genesis-a', location: 'right', right: 12, top: 8, bold: true, fontSize: 38, input_value: 0 },
+      { type: 'button', text: 'B', id: 'genesis-b', location: 'right', right: 12, top: 70, bold: true, fontSize: 38, input_value: 8 },
+      { type: 'button', text: 'C', id: 'genesis-c', location: 'right', right: 12, top: 132, bold: true, fontSize: 38, input_value: 9 },
+      { type: 'button', text: 'START', id: 'genesis-start', location: 'right', right: 82, top: 82, fontSize: 12, block: true, input_value: 3 }
     ];
 
     installTouchStick();

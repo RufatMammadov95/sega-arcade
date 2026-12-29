@@ -11,6 +11,7 @@ function showError(message) {
 }
 
 function installTouchStick() {
+  document.documentElement.classList.toggle('touch-device', navigator.maxTouchPoints > 0 || 'ontouchstart' in window);
   const game = $('#game');
   const zone = document.createElement('div');
   zone.className = 'dynamic-stick-zone';
@@ -76,7 +77,7 @@ function installTouchStick() {
     const dx = event.clientX - bounds.left - originX;
     const dy = event.clientY - bounds.top - originY;
     const distance = Math.hypot(dx, dy);
-    const ratio = distance > 55 ? 55 / distance : 1;
+    const ratio = distance > 42 ? 42 / distance : 1;
     knob.style.transform = `translate(${dx * ratio}px, ${dy * ratio}px)`;
 
     const next = new Set();
